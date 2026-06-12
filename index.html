@@ -22,3 +22,19 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import storageRouter from "./storage";
+import usersRouter from "./users";
+import mediaRouter from "./media";
+import albumsRouter from "./albums";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(storageRouter);
+router.use(usersRouter);
+router.use(mediaRouter);
+router.use(albumsRouter);
+
+export default router;
